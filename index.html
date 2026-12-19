@@ -442,6 +442,7 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
     <button class="tab" role="tab" data-tab="makeup" aria-selected="false"><span class="n">03</span><span class="full">화장 입문</span><span class="short">화장입문</span></button>
     <button class="tab" role="tab" data-tab="vanity" aria-selected="false"><span class="n">04</span><span class="full">내 화장대</span><span class="short">화장대</span></button>
     <button class="tab" role="tab" data-tab="tips" aria-selected="false"><span class="n">05</span><span class="full">금기·팁</span><span class="short">금기팁</span></button>
+    <button class="tab" role="tab" data-tab="idol" aria-selected="false"><span class="n">06</span><span class="full">이청명 뽀용</span><span class="short">뽀용</span></button>
   </nav>
 
   <main>
@@ -450,11 +451,12 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
     <section class="panel" id="panel-makeup" role="tabpanel" aria-label="화장 입문"></section>
     <section class="panel" id="panel-vanity" role="tabpanel" aria-label="내 화장대"></section>
     <section class="panel" id="panel-tips" role="tabpanel" aria-label="금기·팁"></section>
+    <section class="panel" id="panel-idol" role="tabpanel" aria-label="이청명 뽀용 메이크업"></section>
   </main>
 
   <footer class="foot">
     <div>루틴 체크와 화장대 목록은 이 브라우저에만(localStorage) 저장돼요. 다른 기기와는 공유되지 않아요.</div>
-    <div id="footStamp">제품 가격·정보 확인일 2026-12-12</div>
+    <div id="footStamp">제품 가격·정보 확인일 2026-12-12 · 이청명 탭 2026-12-19</div>
     <nav class="fnav" aria-label="패밀리 사이트">
       <span>패밀리 사이트</span>
       <span class="here" aria-current="page">뷰티 아틀리에</span>
@@ -606,6 +608,13 @@ const PRODUCTS = [
   {for:'sun', brand:'구달', name:'청귤 비타C 잡티케어 세럼 알파 30ml 기획(+20ml)', key:'나이아신아마이드(성분표 4번째)·비타민C 유도체·판테놀', price:'22,400원 (28,000원에서 20% 할인)', where:'올리브영', url:'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000229789', note:'아침 볼 위주로 얇게, 주 2~3회부터. 자외선차단과 같이 써야 의미가 있어요.'},
   {for:'base', brand:'롬앤', name:'누 제로 쿠션 15g', key:'반매트 쿠션 · 02 Pure 21 / 03 Natural 21 / 04 Beige 23 / 05 Sand 25', price:'25,000원 (공식몰 19,600원)', where:'올리브영·롬앤 공식몰', url:'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000164072', note:'웜톤이면 04 Beige 23이나 05 Sand 25 쪽이 덜 떠요. 매장에서 턱선에 테스트하고 사기.'},
   {for:'base', brand:'이니스프리', name:'노세범 미네랄 파우더 5g', key:'미세 파우더 · 유분 흡수', price:'9,000원', where:'이니스프리 공식몰', url:'https://www.innisfree.com/kr/ko/dp/product/34517', note:'T존에만 퍼프로 눌러서. 볼에 바르면 각질이 부각돼요.'},
+  {for:'idol', brand:'웨이크메이크', name:'심리스 웨어 파운데이션 30ml', key:'모공 컬러 보정 파운데이션 · 세미 매트 · SPF30/PA++', price:'38,000원', where:'올리브영·파우더룸', url:'https://www.powderroom.co.kr/product/88127478', note:'이청명이 쓰는 19 포슬린. 모공 커버가 강한 대신 건조한 볼에는 얇게, T존 위주로.'},
+  {for:'idol', brand:'네이밍', name:'아카이브 퍼펙테일 아이 디자이닝 펜슬 듀얼 라이너', key:'애교살 듀얼 라이너 · 인트로 피치(웜) / 타이틀 로즈(쿨)', price:'18,000원', where:'올리브영', url:'https://www.powderroom.co.kr/product/88129227', note:'이청명이 브랜드와 함께 만든 제품. 뽀용 대신 음영 애교살. 웜톤은 인트로 피치.'},
+  {for:'idol', brand:'네이밍', name:'플러피 볼륨 앤 쉐딩 듀오 9.8g', key:'볼륨 파우더 + 쉐딩 듀오 · 무펄', price:'24,000원 → 19,900원', where:'올리브영', url:'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000225495', note:'그가 두 달 만에 다 썼다고 알려진 제품. 소프트 웜 브라운이 웜톤 쪽.'},
+  {for:'idol', brand:'무지개맨션', name:'오브제 리퀴드 틴트 6ml', key:'풀밀착 블러 틴트', price:'18,000원 → 15,300원', where:'올리브영', url:'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000169711', note:'그의 립 1단계, 012 심볼. 차분한 로즈로 입술 안쪽에 진하게.'},
+  {for:'idol', brand:'컬러그램', name:'올인원 오버립 메이커', key:'오버립 펜슬 · 5색', price:'9,800원 → 7,900원', where:'올리브영', url:'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000178430', note:'그의 립 2단계, 03 누디피치. 입술선을 살짝 넘겨 도톰하게.'},
+  {for:'idol', brand:'롬앤', name:'글래스팅 컬러 글로스 4g', key:'글로시 립글로스', price:'13,000원 → 9,900원', where:'올리브영', url:'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000262660', note:'그의 립 3단계, 05 딤 모브. 가운데만 얹어 광.'},
+  {for:'idol', brand:'글로우', name:'다이아몬드 드롭 블레미쉬 패치', key:'하이드로콜로이드 스팟 패치 · 나이아신아마이드·센텔라', price:'24,000원', where:'29CM·글로우', url:'https://www.29cm.co.kr/products/2709860', note:'그가 전속 모델인 브랜드. 진물 나는 곳에 베이스 대신 붙이는 용도.'},
   {for:'base', brand:'롬앤', name:'더 쥬시 래스팅 틴트', key:'글로시 틴트', price:'9,900원 (13,000원에서 23% 할인)', where:'올리브영', url:'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005256', note:'처음 쓰는 립으로 무난한 가격. 웜톤은 복숭아·코랄·브라운 계열.'}
 ];
 
@@ -682,6 +691,137 @@ const MAKEUP = [
       <div class="calnote"><span class="e">🌱</span><div>지금 단계에서 화장은 <b>피부가 안정된 다음에 얹는 것</b>이 순서예요. 트러블이 올라온 주에는 선크림+파우더만으로도 충분해요.</div></div>`
   }
 ];
+
+const IDOL = [
+  {
+    k:'IDOL 01', h:'이청명 — 셀프 화장으로 유명한 아이돌',
+    body:`
+      <p class="lead small">아이덴티티(idntt)의 id9 멤버이자 유닛 예스위아(yesweare)의 리더예요. 2026년 1월 5일 데뷔했고, 데뷔 전부터 셀프 헤어·메이크업으로 이름이 있었어요. 화장품을 워낙 좋아해 '코덕 남돌'로 불리고, 2026년 6월 1일에는 뷰티 브랜드 글로우(glow)의 전속 모델이 됐어요.</p>
+      <div class="scrollx"><table class="tbl">
+        <tr><th>항목</th><th>내용</th></tr>
+        <tr><td>피부 타입</td><td>수부지(수분 부족 지성). 스스로 '기름 부자'라고 말할 만큼 유분이 많은 편이에요. 경환 님의 T존 지성·볼 건조와 결이 가까워요.</td></tr>
+        <tr><td>퍼스널 컬러</td><td>겨울딥이지만 <b>가을웜 화장을 좋아하고</b>, 퍼스널 컬러와 상관없이 여러 화장을 시도하는 걸 즐긴다고 해요.</td></tr>
+        <tr><td>셀프 화장 표식</td><td>직접 한 날은 <b>왼쪽 볼의 점</b>과 가끔 <b>코의 점</b>을 찍어 분위기를 낸다고 밝혔어요. 원래 있는 점이 아니라 일부러 찍는 점이에요.</td></tr>
+        <tr><td>특기</td><td>일러스트와 포토샵, 사진 찍기. 영상에서 마음에 든 장면을 'aesthetic'으로 저장해 두었다가 자기가 만드는 것에 참고한다고 해요.</td></tr>
+      </table></div>
+      <div class="calnote"><span class="e">💡</span><div>이 탭은 그가 <b>실제로 쓴 제품과 실제로 한 말</b>만 모은 거예요. 따라 하기 전에 맨 아래 '경환 님에게 옮겨 쓰기'를 먼저 보세요.</div></div>`
+  },
+  {
+    k:'IDOL 02', h:'뽀용한 메이크업이 정확히 뭔가',
+    body:`
+      <p class="lead small">'뽀용하다'는 요즘 아이돌 화장에서 <b>파우더로 뽀얗게 눌러 보송하면서 경계가 블러리한 피부</b>를 말해요. 중국 도우인 메이크업에서 온 말이고, 코스모폴리탄이 정리한 포인트는 네 가지예요.</p>
+      <div class="scrollx"><table class="tbl">
+        <tr><th>부위</th><th>뽀용하게 만드는 법</th></tr>
+        <tr><td>베이스</td><td>광을 죽이고 <b>파우더로 뽀샤시하게</b> 눌러 마무리</td></tr>
+        <tr><td>애교살</td><td>애교살을 밝게 강조하고 그 위에 <b>하이라이터</b></td></tr>
+        <tr><td>블러셔</td><td>경계를 지우듯 <b>번지게 올린 매트 블러셔</b></td></tr>
+        <tr><td>립</td><td>입술선을 살짝 넘긴 <b>글로시한 뮤트톤 립</b></td></tr>
+      </table></div>
+      <div class="calnote"><span class="e">🎯</span><div>이청명은 여기서 한 발 더 나가 있어요. 요즘 아이돌 애교살이 '뽀용'에서 <b>'음영'</b>으로 옮겨가는 중인데, 그가 네이밍과 함께 만든 애교살 라이너도 "너무 뽀얗지도, 어둡지도 않은 딱 중간 음영" 컬러예요. 뽀용한 애교살이 부담스러운 얼굴(여백이 많거나 눈두덩이 도톰한 쪽)에는 이 방식이 더 자연스러워요.</div></div>
+      <div class="calnote" style="background:var(--red-soft)"><span class="e">⚠️</span><div>무대 화장은 <b>조명 때문에 진하게</b> 해요. 강한 조명 아래에서는 쉐딩과 하이라이터가 거의 날아가거든요. 무대·화보용 사진을 그대로 일상에 옮기면 얼굴만 하얗게 뜨고 이목구비가 사라져요. 아래 단계는 그중 <b>일상에서 쓸 수 있는 것</b>만 골라 옮긴 거예요.</div></div>`
+  },
+  {
+    k:'IDOL 03', h:'화장 순서 — 그가 실제로 하는 방식',
+    body:`
+      <ol class="numlist">
+        <li><b>프라이머는 유분 있는 자리에만, 소량</b> — 콧방울 옆, 눈썹 사이, 턱 아래에 얇게. 프라이머를 얼굴 전체에 깔면 파운데이션이 두꺼워져요. 코는 지속력이 급할 때만.</li>
+        <li><b>파운데이션은 두 가지 호수로</b> — 바깥쪽은 한 톤 어두운 색으로 1차 음영, 안쪽은 밝은 색으로 볼륨. 붓 두 자루를 써도 되고, 밝은 것부터 바른 뒤 어두운 것을 묻혀도 돼요. 순서를 반대로 하면 밝히기가 잘 안 돼요.</li>
+        <li><b>퍼프는 물기로 조절</b> — 단단한 퍼프는 밀착·지속, 물에 적신 라텍스는 광. 물기를 덜 짜면 더 촉촉하고, 미스트를 뿌려 두드리면 더 단단하게 붙어요.</li>
+        <li><b>컨실러는 색 보정 + 깊이 두 단계</b> — 다크서클은 색을 먼저 잡고 그 위에 한 번 더 얹어 깊이를 지워요. 얇게 여러 번이 핵심.</li>
+        <li><b>파우더를 쉐이딩보다 먼저</b> — 지속력이 확 올라가요. 헤어라인은 피부톤과 비슷한 파우더로 눌러 두면 머리카락이 달라붙지 않아요. 전체에 많이 뿌리면 피부 결이 죽어요.</li>
+        <li><b>쉐이딩은 헤어라인에서 바깥으로</b> — 미드톤으로 크게 깔고, 진한 톤을 한 번 더. 털지 말고 두드려요. 붓은 끝을 잡으면 힘이 덜 들어가요. 귀 앞 구레나룻, 턱 아래 그림자, 눈썹뼈, 광대 위 솟은 부분까지 눌러 주면 얼굴이 부드럽게 조각돼요. 웜톤·쿨톤 섞어 쓰면 피부톤에 더 잘 붙어요.</li>
+        <li><b>코 쉐이딩은 요즘 세게</b> — "요즘 다들 중안면이 짧은 걸 좋아하니까" 코 쉐이딩을 진하게 한다고 직접 말했어요. 콧대 옆을 위까지 이어서.</li>
+        <li><b>눈썹이 인상의 절반</b> — 요즘은 일자 눈썹. 눈썹을 탈색했다면 <b>숱을 먼저 정리</b>해야 브로우 마스카라가 뭉치지 않아요.</li>
+        <li><b>아이프라이머는 필수</b> — 쌍꺼풀이 있으면 접힘은 100% 와요. 피부톤 섀도로 눈두덩의 혈관·요철을 먼저 정돈.</li>
+        <li><b>아이라인은 펜슬보다 섀도로</b> — 배우 화장이 그렇듯, 진한 섀도로 눈동자 라인만 잡으면 훨씬 부드러워요.</li>
+        <li><b>애교살은 음영으로</b> — 밝은 펄 대신, 피치나 로즈 음영을 눈 밑에 얇게. 얼굴이 좌우 비대칭이면 100% 맞추지 말고 눈·섀도 영역만 비슷하게 맞추는 게 자연스러워요.</li>
+        <li><b>립은 세 단계로 겹쳐요</b> — 진한 리퀴드로 입술 안쪽, 오버립 메이커로 입술선 확장, 글로스로 가운데 광. 이 순서가 그의 실제 조합이에요.</li>
+      </ol>
+      <div class="calnote"><span class="e">🗣️</span><div>본인이 직접 한 말: "화장은 <b>얇게, 밀착되게</b>가 제일 어렵다. 나는 한 시간은 예쁜데 그 뒤로 무너져서 물어보러 왔다." / "제품은 <b>이름을 꼼꼼히 읽고</b> 만든 대로 쓴다. 연구해서 만든 걸 잘 쓰는 게 중요하다."</div></div>`
+  },
+  {
+    k:'IDOL 04', h:'그가 쓰는 제품 — 확인된 것만',
+    body:`
+      <p class="lead small">그의 셀프 메이크업 영상에 나온 제품과, 본인·브랜드가 밝힌 제품을 대조해 정리했어요. 색·호수가 확인된 것만 적었고, 가격은 확인한 곳의 값이에요.</p>
+      <div class="scrollx"><table class="tbl wide">
+        <tr><th>단계</th><th>제품</th><th>색·호수</th><th>가격(확인)</th></tr>
+        <tr><td>베이스</td><td>웨이크메이크 심리스 웨어 파운데이션</td><td>19 포슬린</td><td>38,000원</td></tr>
+        <tr><td>베이스 보조</td><td>에스쁘아 비벨벳 파운데이션</td><td>3N 두부 (조금만 섞어 씀)</td><td>42,000원 · 아모레몰 31,500원</td></tr>
+        <tr><td>컨실러</td><td>더샘 커버 퍼펙션 트리플 팟 컨실러</td><td>—</td><td>가격 확인 안 함</td></tr>
+        <tr><td>파우더</td><td>클럽 서핀 파우더 / IPKN 퍼스널 퍼퓸 파우더 팩트</td><td>파스텔 로즈 / 21호</td><td>가격 확인 안 함</td></tr>
+        <tr><td>아이섀도</td><td>에뛰드 마이 베스트 톤 아이</td><td>—</td><td>가격 확인 안 함</td></tr>
+        <tr><td>아이라이너</td><td>다이소 스타일리시 브러시 펜 아이라이너</td><td>—</td><td>가격 확인 안 함</td></tr>
+        <tr><td>마스카라</td><td>에뛰드 컬 픽스 마스카라</td><td>—</td><td>가격 확인 안 함</td></tr>
+        <tr><td>쉐이딩</td><td>에뛰드 컨투어 파우더</td><td>—</td><td>가격 확인 안 함</td></tr>
+        <tr><td>쉐이딩·볼륨</td><td>네이밍 플러피 볼륨 앤 쉐딩 듀오</td><td>소프트 웜 브라운</td><td>24,000원 → 19,900원 (올리브영)</td></tr>
+        <tr><td>애교살</td><td>네이밍 아카이브 퍼펙테일 아이 디자이닝 펜슬 듀얼 라이너 (본인 공동 개발)</td><td>인트로 피치(웜) / 타이틀 로즈(쿨)</td><td>18,000원</td></tr>
+        <tr><td>치크</td><td>롬앤 베러 댄 치크</td><td>C01 피치 칩, C02 블루베리 칩</td><td>가격 확인 안 함</td></tr>
+        <tr><td>립 1</td><td>무지개맨션 오브제 리퀴드 틴트</td><td>012 심볼</td><td>18,000원 → 15,300원 (올리브영)</td></tr>
+        <tr><td>립 2</td><td>컬러그램 올인원 오버립 메이커</td><td>03 누디피치</td><td>9,800원 → 7,900원 (올리브영)</td></tr>
+        <tr><td>립 3</td><td>롬앤 글래스팅 컬러 글로스</td><td>05 딤 모브</td><td>13,000원 → 9,900원 (올리브영)</td></tr>
+        <tr><td>렌즈</td><td>오렌즈 레인 블랙</td><td>—</td><td>가격 확인 안 함</td></tr>
+        <tr><td>트러블 패치</td><td>글로우 다이아몬드 드롭 블레미쉬 패치 (본인이 모델인 브랜드)</td><td>—</td><td>24,000원 (29CM)</td></tr>
+      </table></div>
+      <div class="calnote"><span class="e">🧾</span><div>제품은 리뉴얼·단종될 수 있어요. 특히 롬앤 베러 댄 치크 C01·C02는 그가 쓴 지 오래된 색이라 지금은 다른 이름으로 바뀌었을 수 있어요. 살 때는 색을 눈으로 확인하세요.</div></div>`
+  },
+  {
+    k:'IDOL 05', h:'셀카·사진 — 확인된 것과 일반 기법',
+    body:`
+      <div class="scrollx"><table class="tbl">
+        <tr><th>구분</th><th>내용</th></tr>
+        <tr><td>본인 방식</td><td>사진 찍는 걸 특기로 꼽아요. 영상에서 "이 부분 좋다" 싶은 장면을 저장해 두고, 일러스트의 옷·색 조합에서 가져와 <b>자기가 찍는 사진에 적용</b>한다고 말했어요. 즉 셀카를 '무드 짜맞추기'로 해요.</td></tr>
+        <tr><td>포인트 만들기</td><td>왼쪽 볼의 점, 가끔 코의 점을 <b>일부러 찍어서</b> 분위기를 만들어요. 화장만큼 '얼굴에 하나 얹는 표식'이 사진을 기억하게 해요.</td></tr>
+        <tr><td>렌즈·조명</td><td>렌즈(오렌즈 레인 블랙)를 끼고, 무대는 조명이 강해 쉐이딩이 날아가는 걸 알고 일부러 진하게 해요. 사진에서 얼굴이 하얗게 뜨는 건 이 조명 탓이 커요.</td></tr>
+        <tr><td>주의할 점</td><td>셀카 보정이 심하다는 지적으로 한 차례 논란이 있었어요. 실물과 달라 보인다는 반응이었죠. 필터는 <b>피부 결 정도만</b>이 안전해요.</td></tr>
+      </table></div>
+      <p class="small muted" style="margin-top:10px">아래는 그가 직접 밝힌 셀카 법이 아니라, 사진 기법으로 확인된 일반 원칙이에요. 그에게는 확인된 자료가 없어서 지어내지 않았어요.</p>
+      <ul style="font-size:13.4px;color:var(--text-2);margin-top:6px">
+        <li><b>팔을 끝까지 뻗어</b> 렌즈를 눈보다 살짝 위에. 전면 카메라는 광각이라 가까우면 코만 커져요.</li>
+        <li>고개를 <b>15~30도</b> 돌리고, 눈은 화면이 아니라 <b>렌즈</b>를 봐요. 화면을 보면 눈이 아래를 봐요.</li>
+        <li>빛은 <b>창을 마주 보고</b>. 등지면 얼굴이 실루엣처럼 어두워져요.</li>
+        <li>얼굴을 탭해 초점을 잡고, <b>노출을 한 칸 낮추면</b> 피부가 덜 번들거려요.</li>
+        <li>턱을 살짝 내밀었다가 당기면 턱선이 살아요.</li>
+      </ul>`
+  },
+  {
+    k:'IDOL 06', h:'경환 님에게 옮겨 쓰기 — 복합성·웜톤·트러블',
+    body:`
+      <div class="scrollx"><table class="tbl">
+        <tr><th>그의 방식</th><th>경환 님에게</th></tr>
+        <tr><td>수부지라 프라이머를 유분 자리에만</td><td>T존(콧방울 옆·눈썹 사이)만 소량. 볼에는 바르지 않기. 지금 쓰는 것과 같은 전략이에요.</td></tr>
+        <tr><td>파운데이션 두 호수로 음영</td><td>웜톤이면 21호(밝은 쪽)와 23호(어두운 쪽)로 나눠 쓰면 쉐이딩 제품을 따로 안 사도 돼요.</td></tr>
+        <tr><td>파우더를 먼저, 얇게</td><td>트러블 피부는 두껍게 덮는 것보다 <b>얇게 + 파우더</b>가 안전해요. T존만.</td></tr>
+        <tr><td>애교살은 음영으로</td><td>펄 애교살이 부담스러우면 웜톤 쪽 <b>인트로 피치</b>. 눈 밑 여백이 정리돼 보여요.</td></tr>
+        <tr><td>컬러는 피치·코랄·누디</td><td>피치 칩 블러셔, 누디피치 오버립, 딤 모브 글로스 — 그가 쓰는 색이 대부분 웜 쪽이라 그대로 참고할 수 있어요.</td></tr>
+        <tr><td>트러블은 패치로 덮기</td><td>진물 나는 곳엔 베이스 대신 패치. 그가 모델인 글로우 패치는 위에 화장이 얹혀도 티가 덜 나요.</td></tr>
+      </table></div>
+      <div class="scrollx"><table class="tbl">
+        <tr><th>처음 흉내 낼 때 최소 구성</th><th>가격</th></tr>
+        <tr><td>웨이크메이크 심리스 웨어 파운데이션 19 포슬린</td><td>38,000원</td></tr>
+        <tr><td>네이밍 퍼펙테일 듀얼 라이너 (애교살)</td><td>18,000원</td></tr>
+        <tr><td>컬러그램 오버립 메이커 03 누디피치</td><td>7,900원</td></tr>
+        <tr><td>롬앤 글래스팅 컬러 글로스 05 딤 모브</td><td>9,900원</td></tr>
+      </table></div>
+      <p style="margin-top:10px;font-size:13.4px">합치면 <b>7만원대</b>예요. 파우더·쉐이딩은 이미 가진 노세범 파우더와 21·23호 쿠션으로 대신할 수 있어요.</p>
+      <div class="calnote" style="background:var(--red-soft)"><span class="e">🌱</span><div>그도 <b>한 시간 뒤에 무너지는 게 고민</b>이라면서 배우러 갔어요. 완성도보다 <b>얇게, 밀착되게</b>가 먼저예요. 트러블이 올라온 주에는 선크림·파우더·립만으로도 충분해요.</div></div>`
+  },
+  {
+    k:'SOURCE', h:'출처와 확인일',
+    body:`
+      <ul style="font-size:12.8px;color:var(--text-2);margin-top:4px">
+        <li>프로필·피부 타입·셀프 화장·퍼스널 컬러: 나무위키 '이청명', Unisquads 위키 '이청명' (2026-12-19 확인)</li>
+        <li>화장 순서·본인 발언: 옥뷰티 OK Beauty "[Idol Makeup] 현직 코덕 아이돌과 함께 드라마 남주로 변신하기 by 아이덴티티 청명 idntt 옥쌤", 2026-07-29, 31분 37초 (자막 확인)</li>
+        <li>쓴 제품 목록: 위 영상을 정리한 팬 정리(theqoo·인스티즈 경유), X 게시물(2026-03-01, 2026-03-29, 2026-09-26)</li>
+        <li>뽀용(도우인) 메이크업 정의: 코스모폴리탄 코리아 "중국 메이크업이 대세라고? 뽀용한 도우인 메이크업 열풍", 2025-10-27</li>
+        <li>애교살 듀얼 라이너 공동 개발·가격: 파우더룸, 언니의파우치 후기, 브랜드 런칭 정리 (2026-10)</li>
+        <li>글로우 전속 모델: 스포츠경향·비즈엔터 2026-06-01 보도</li>
+        <li>제품 가격: 올리브영·아모레몰·29CM 표시가 2026-12-19 확인</li>
+        <li>셀카 보정 논란: Koreaboo 2026-04-21 보도(Pann 게시글)</li>
+      </ul>
+      <p class="small muted" style="margin-top:8px">확인하지 못한 것은 적지 않았어요. 특히 '그가 직접 알려 준 셀카 법'은 확인된 자료가 없어서 일반 원칙으로 따로 표시했어요.</p>`
+  }
+];
+
 
 const TIPS = [
   {
@@ -789,7 +929,7 @@ function read(k){ try{ return localStorage.getItem(k); }catch(e){ return null; }
 function drop(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
 /* ---------------- 탭 ---------------- */
-const TAB_ORDER = ['routine','dict','makeup','vanity','tips'];
+const TAB_ORDER = ['routine','dict','makeup','vanity','tips','idol'];
 function showTab(name, opts){
   if(TAB_ORDER.indexOf(name) < 0) name = 'routine';
   $$('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
@@ -1183,6 +1323,7 @@ function boot(){
   renderBlocks($('#panel-makeup'), MAKEUP);
   renderVanity();
   renderBlocks($('#panel-tips'), TIPS);
+  renderBlocks($('#panel-idol'), IDOL);
 
   $$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
 
