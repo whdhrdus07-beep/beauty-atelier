@@ -352,6 +352,69 @@ html[data-theme="dark"] .dday.over{color:#F5BBAC}
   background:var(--accent-soft);color:var(--accent-2);font-family:var(--mono);font-size:10.5px;font-weight:800;display:grid;place-items:center}
 .numlist li b{color:var(--text)}
 .budget{font-family:var(--mono);font-size:12px}
+
+/* ---------- 이청명 사진 ---------- */
+.pf{margin:0}
+.ph{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  background:var(--card-2);box-shadow:var(--shadow);cursor:zoom-in;line-height:0}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .35s ease}
+.ph:hover img,.ph:focus-visible img{transform:scale(1.035)}
+.ph:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ph::after{content:"⤢";position:absolute;right:7px;bottom:7px;width:23px;height:23px;border-radius:7px;
+  background:rgba(40,26,18,.55);color:#fff;font-size:11px;line-height:1;display:grid;place-items:center;opacity:.9}
+.ph.r11{aspect-ratio:1/1}
+.ph.r45{aspect-ratio:4/5}
+.ph.r34{aspect-ratio:3/4}
+.ph.r23{aspect-ratio:2/3}
+.ph.r1610{aspect-ratio:16/10}
+.ph .ph-badge{position:absolute;left:8px;top:8px;z-index:1;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.04em;
+  padding:4px 8px;border-radius:8px;background:rgba(255,252,247,.92);color:#8A4527;box-shadow:0 2px 8px rgba(60,35,20,.22);line-height:1.2}
+html[data-theme="dark"] .ph .ph-badge{background:rgba(36,28,23,.92);color:#F0B495}
+.pf figcaption{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:5px}
+.idol-hero{display:grid;grid-template-columns:132px minmax(0,1fr);gap:13px;align-items:start}
+.idol-hero .pf figcaption{font-size:10.5px}
+.idol-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.ph-mood{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.ph-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.ph-grid.two{grid-template-columns:1fr 1fr}
+.pf.solo{max-width:300px;margin:0 auto}
+.pf.wide-fig{margin-top:10px}
+.ph-hint{font-size:11px;color:var(--muted);margin-top:7px}
+.ph-notes{margin-top:18px}
+.ph-notes .sec-h{margin:0 0 4px}
+.ph-notes h2{font-size:15px}
+@media (max-width:560px){
+  .idol-hero{grid-template-columns:104px minmax(0,1fr);gap:11px}
+  .ph-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .ph-grid:not(.two) .pf:last-child{grid-column:1/-1}
+  .ph-grid:not(.two) .pf:last-child .ph{aspect-ratio:16/10}
+  .ph-mood{gap:8px}
+  .pf.solo{max-width:250px}
+}
+@media (max-width:360px){ .idol-hero{grid-template-columns:92px minmax(0,1fr);gap:10px} }
+
+/* ---------- 사진 크게 보기 ---------- */
+.photoview{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:14px}
+.photoview.on{display:flex}
+.pv-scrim{position:absolute;inset:0;background:rgba(22,14,9,.84);backdrop-filter:blur(4px)}
+.pv-box{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%;max-width:920px}
+.pv-box img{display:block;max-width:100%;max-height:calc(100vh - 150px);width:auto;height:auto;border-radius:14px;
+  box-shadow:0 18px 50px rgba(0,0,0,.55);background:#1c1512}
+.pv-bar{display:flex;align-items:flex-start;gap:10px;width:100%;margin-top:10px;color:#F6E9DC}
+.pv-cap{flex:1;font-size:12.5px;line-height:1.5;color:#EADBCB}
+.pv-count{font-family:var(--mono);font-size:11px;color:#C9B4A2;white-space:nowrap;padding-top:2px}
+.pv-btn{position:absolute;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+  background:rgba(30,20,14,.66);color:#fff;font-size:20px;line-height:1;border:1px solid rgba(255,255,255,.18);cursor:pointer}
+.pv-btn:hover{background:rgba(30,20,14,.88)}
+.pv-x{top:8px;right:8px;font-size:15px}
+.pv-prev{left:8px;top:50%;transform:translateY(-50%);font-size:26px}
+.pv-next{right:8px;top:50%;transform:translateY(-50%);font-size:26px}
+@media (max-width:560px){
+  .pv-btn{width:36px;height:36px}
+  .pv-prev{left:2px}
+  .pv-next{right:2px}
+  .pv-box img{max-height:calc(100vh - 170px)}
+}
 @media (max-width:380px){ body{font-size:14.5px} .tab{padding:0 11px} }
 @media (prefers-reduced-motion: reduce){ *{animation-duration:.001ms!important;transition-duration:.001ms!important} }
 </style>
@@ -483,6 +546,20 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
     <div class="small muted" style="margin-top:2px">성분·제품·루틴·화장·팁에서 한 번에 찾아요</div>
     <input class="sfield" id="sInput" type="search" placeholder="예: 나이아신아마이드, BHA, 쿠션, 파우더" autocomplete="off">
     <div class="sres" id="sRes"></div>
+  </div>
+</div>
+
+<div class="photoview" id="photoView" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="pv-scrim" data-pv="close"></div>
+  <div class="pv-box">
+    <img id="pvImg" alt="">
+    <div class="pv-bar">
+      <div class="pv-cap" id="pvCap"></div>
+      <div class="pv-count" id="pvCount"></div>
+    </div>
+    <button class="pv-btn pv-x" type="button" data-pv="close" aria-label="닫기">✕</button>
+    <button class="pv-btn pv-prev" type="button" id="pvPrev" aria-label="이전 사진">‹</button>
+    <button class="pv-btn pv-next" type="button" id="pvNext" aria-label="다음 사진">›</button>
   </div>
 </div>
 
@@ -698,7 +775,27 @@ const IDOL = [
   {
     k:'IDOL 01', h:'이청명 — 셀프 화장으로 유명한 아이돌',
     body:`
-      <p class="lead small">아이덴티티(idntt)의 id9 멤버이자 유닛 예스위아(yesweare)의 리더예요. 2026년 1월 5일 데뷔했고, 데뷔 전부터 셀프 헤어·메이크업으로 이름이 있었어요. 화장품을 워낙 좋아해 '코덕 남돌'로 불리고, 2026년 6월 1일에는 뷰티 브랜드 글로우(glow)의 전속 모델이 됐어요.</p>
+      <div class="idol-hero">
+        <figure class="pf">
+          <button class="ph r11" type="button" data-photo="assets/idol/profile.webp" data-cap="idntt 공식 프로필 컷(id9 이청명). 금발 시기 데뷔 프로필이에요." aria-label="크게 보기: idntt 공식 프로필"><img src="assets/idol/profile.webp" width="600" height="600" alt="아이덴티티 id9 이청명 공식 프로필 사진" loading="lazy" decoding="async"></button>
+          <figcaption>idntt 공식 프로필</figcaption>
+        </figure>
+        <div>
+          <div class="idol-badges"><span class="lab a">idntt id9</span><span class="lab y">yesweare 리더</span><span class="lab g">셀프 화장</span></div>
+          <p class="lead small">아이덴티티(idntt)의 id9 멤버이자 유닛 예스위아(yesweare)의 리더예요. 2026년 1월 5일 데뷔했고, 데뷔 전부터 셀프 헤어·메이크업으로 이름이 있었어요. 화장품을 워낙 좋아해 '코덕 남돌'로 불리고, 2026년 6월 1일에는 뷰티 브랜드 글로우(glow)의 전속 모델이 됐어요.</p>
+        </div>
+      </div>
+      <div class="ph-mood">
+        <figure class="pf">
+          <button class="ph r23" type="button" data-photo="assets/idol/mood-street.webp" data-cap="Street Boy 콘셉트 포토. 볼과 콧대를 가로질러 붉게 올린 블러셔와 진한 눈매가 보여요." aria-label="크게 보기: Street Boy 콘셉트 포토"><img src="assets/idol/mood-street.webp" width="533" height="800" alt="이청명 Street Boy 콘셉트 포토" loading="lazy" decoding="async"></button>
+          <figcaption>Street Boy 콘셉트 — 볼과 콧대를 가로지르는 블러셔, 진한 눈매.</figcaption>
+        </figure>
+        <figure class="pf">
+          <button class="ph r23" type="button" data-photo="assets/idol/mood-stage.webp" data-cap="2026-07-13 잇츠 낫 오버 쇼케이스. 9번 유니폼과 젤리 장갑까지 전체 룩이에요." aria-label="크게 보기: 잇츠 낫 오버 쇼케이스 무대"><img src="assets/idol/mood-stage.webp" width="760" height="1139" alt="이청명 잇츠 낫 오버 쇼케이스 무대" loading="lazy" decoding="async"></button>
+          <figcaption>잇츠 낫 오버 쇼케이스 — 9번 유니폼과 젤리 장갑까지 전체 룩.</figcaption>
+        </figure>
+      </div>
+      <p class="ph-hint">사진을 누르면 크게 볼 수 있어요.</p>
       <div class="scrollx"><table class="tbl">
         <tr><th>항목</th><th>내용</th></tr>
         <tr><td>피부 타입</td><td>수부지(수분 부족 지성). 스스로 '기름 부자'라고 말할 만큼 유분이 많은 편이에요. 경환 님의 T존 지성·볼 건조와 결이 가까워요.</td></tr>
@@ -711,7 +808,11 @@ const IDOL = [
   {
     k:'IDOL 02', h:'뽀용한 메이크업이 정확히 뭔가',
     body:`
-      <p class="lead small">'뽀용하다'는 요즘 아이돌 화장에서 <b>파우더로 뽀얗게 눌러 보송하면서 경계가 블러리한 피부</b>를 말해요. 중국 도우인 메이크업에서 온 말이고, 코스모폴리탄이 정리한 포인트는 네 가지예요.</p>
+      <figure class="pf solo">
+        <button class="ph r23" type="button" data-photo="assets/idol/selfie-blush.webp" data-cap="공식 셀카. 분홍 블러셔를 볼 가운데에 넓게 올리고, 립은 글로스로 입술선을 살짝 넘겨 촉촉하게 마무리했어요." aria-label="크게 보기: 분홍 블러셔와 글로스 립 공식 셀카"><img src="assets/idol/selfie-blush.webp" width="800" height="1199" alt="이청명 공식 셀카 — 분홍 블러셔와 글로스 립" loading="lazy" decoding="async"></button>
+        <figcaption>공식 셀카 — 볼 가운데 넓게 올린 분홍 블러셔, 입술선을 살짝 넘긴 글로스 립.</figcaption>
+      </figure>
+      <p class="lead small" style="margin-top:10px">'뽀용하다'는 요즘 아이돌 화장에서 <b>파우더로 뽀얗게 눌러 보송하면서 경계가 블러리한 피부</b>를 말해요. 중국 도우인 메이크업에서 온 말이고, 코스모폴리탄이 정리한 포인트는 네 가지예요.</p>
       <div class="scrollx"><table class="tbl">
         <tr><th>부위</th><th>뽀용하게 만드는 법</th></tr>
         <tr><td>베이스</td><td>광을 죽이고 <b>파우더로 뽀샤시하게</b> 눌러 마무리</td></tr>
@@ -739,7 +840,26 @@ const IDOL = [
         <li><b>애교살은 음영으로</b> — 밝은 펄 대신, 피치나 로즈 음영을 눈 밑에 얇게. 얼굴이 좌우 비대칭이면 100% 맞추지 말고 눈·섀도 영역만 비슷하게 맞추는 게 자연스러워요.</li>
         <li><b>립은 세 단계로 겹쳐요</b> — 진한 리퀴드로 입술 안쪽, 오버립 메이커로 입술선 확장, 글로스로 가운데 광. 이 순서가 그의 실제 조합이에요.</li>
       </ol>
-      <div class="calnote"><span class="e">🗣️</span><div>본인이 직접 한 말: "화장은 <b>얇게, 밀착되게</b>가 제일 어렵다. 나는 한 시간은 예쁜데 그 뒤로 무너져서 물어보러 왔다." / "제품은 <b>이름을 꼼꼼히 읽고</b> 만든 대로 쓴다. 연구해서 만든 걸 잘 쓰는 게 중요하다."</div></div>`
+      <div class="calnote"><span class="e">🗣️</span><div>본인이 직접 한 말: "화장은 <b>얇게, 밀착되게</b>가 제일 어렵다. 나는 한 시간은 예쁜데 그 뒤로 무너져서 물어보러 왔다." / "제품은 <b>이름을 꼼꼼히 읽고</b> 만든 대로 쓴다. 연구해서 만든 걸 잘 쓰는 게 중요하다."</div></div>
+      <div class="ph-notes">
+        <div class="sec-h"><span class="k">PHOTO NOTES</span><h2>12단계와 사진을 맞춰 보기</h2><span class="line"></span></div>
+        <p class="small muted">사진을 누르면 크게 볼 수 있어요. 사진 위 배지와 위 단계 번호를 맞춰 보세요.</p>
+        <div class="ph-grid">
+          <figure class="pf">
+            <button class="ph r45" type="button" data-photo="assets/idol/point-base.webp" data-cap="1~5 베이스·파우더. 프라이머, 파운데이션 두 호수, 퍼프, 컨실러, 파우더 단계가 함께 보여요. 파우더로 눌러 보송하게 마감한 피부와 연한 분홍 블러셔가 인상적이에요. iMBC 2026-01-05." aria-label="크게 보기: 베이스·파우더 클로즈업"><span class="ph-badge">1~5 베이스·파우더</span><img src="assets/idol/point-base.webp" width="720" height="1008" alt="이청명 데뷔 쇼케이스 클로즈업 — 보송한 베이스" loading="lazy" decoding="async"></button>
+            <figcaption><b>1~5 베이스·파우더</b> — 파우더로 눌러 보송하게 마감한 피부와 연한 분홍 블러셔. (iMBC, 2026-01-05)</figcaption>
+          </figure>
+          <figure class="pf">
+            <button class="ph r45" type="button" data-photo="assets/idol/point-eye.webp" data-cap="8~11 눈썹·아이·애교살. 일자 눈썹, 섀도 아이라인, 밝은 펄 대신 음영으로 잡은 애교살이 한눈에 보여요. 렌즈 컬러도 눈매에 맞췄어요. iMBC 2026-07-13." aria-label="크게 보기: 눈썹·아이·애교살 클로즈업"><span class="ph-badge">8~11 눈썹·아이</span><img src="assets/idol/point-eye.webp" width="720" height="1008" alt="이청명 컴백 쇼케이스 클로즈업 — 음영 애교살과 눈매" loading="lazy" decoding="async"></button>
+            <figcaption><b>8~11 눈썹·아이·애교살</b> — 일자 눈썹, 섀도 아이라인, 밝은 펄 대신 음영으로 잡은 애교살. (iMBC, 2026-07-13)</figcaption>
+          </figure>
+          <figure class="pf">
+            <button class="ph r45" type="button" data-photo="assets/idol/point-lip.webp" data-cap="12 립. 촉촉하게 광이 도는 글로스 립, 살짝 넘긴 입술선, 왼쪽 볼의 점이 잘 보여요. 뉴스1 2026-01-05." aria-label="크게 보기: 글로스 립 클로즈업"><span class="ph-badge">12 립</span><img src="assets/idol/point-lip.webp" width="760" height="946" alt="이청명 데뷔 쇼케이스 클로즈업 — 글로스 립과 왼쪽 볼 점" loading="lazy" decoding="async"></button>
+            <figcaption><b>12 립</b> — 광이 도는 글로스 립, 살짝 넘긴 입술선, 왼쪽 볼의 점. (뉴스1, 2026-01-05)</figcaption>
+          </figure>
+        </div>
+        <p class="small muted" style="margin-top:8px">6~7 쉐이딩은 조명에 따라 진하기가 크게 달라져서, 사진보다는 위 단계 설명과 '경환 님에게 옮겨 쓰기'를 기준으로 하세요.</p>
+      </div>`
   },
   {
     k:'IDOL 04', h:'그가 쓰는 제품 — 확인된 것만', wide:true,
@@ -781,6 +901,20 @@ const IDOL = [
         <tr><td>렌즈·조명</td><td>렌즈(오렌즈 레인 블랙)를 끼고, 무대는 조명이 강해 쉐이딩이 날아가는 걸 알고 일부러 진하게 해요. 사진에서 얼굴이 하얗게 뜨는 건 이 조명 탓이 커요.</td></tr>
         <tr><td>주의할 점</td><td>셀카 보정이 심하다는 지적으로 한 차례 논란이 있었어요. 실물과 달라 보인다는 반응이었죠. 필터는 <b>피부 결 정도만</b>이 안전해요.</td></tr>
       </table></div>
+      <div class="ph-grid two" style="margin-top:12px">
+        <figure class="pf">
+          <button class="ph r34" type="button" data-photo="assets/idol/selfie-angle.webp" data-cap="하이앵글 셀카. 팔을 뻗어 렌즈를 위에 두면 얼굴선이 갸름해 보여요. 블러셔와 글로스 립이 그대로 보이는 컷이에요." aria-label="크게 보기: 하이앵글 셀카"><img src="assets/idol/selfie-angle.webp" width="760" height="1013" alt="이청명 하이앵글 셀카" loading="lazy" decoding="async"></button>
+          <figcaption>하이앵글 셀카 — 팔을 뻗어 렌즈를 위에 두면 얼굴선이 갸름해 보여요.</figcaption>
+        </figure>
+        <figure class="pf">
+          <button class="ph r23" type="button" data-photo="assets/idol/selfie-winter.webp" data-cap="데뷔 시기 겨울 컷. 비니를 눌러쓰고 정면에 가까운 각도에서 빛이 얼굴 앞으로 고르게 들어와요." aria-label="크게 보기: 겨울 비니 컷"><img src="assets/idol/selfie-winter.webp" width="518" height="800" alt="이청명 겨울 비니 셀카 컷" loading="lazy" decoding="async"></button>
+          <figcaption>겨울 비니 컷 — 정면에 가까운 각도, 빛이 얼굴 앞으로 고르게 들어와요.</figcaption>
+        </figure>
+      </div>
+      <figure class="pf wide-fig">
+        <button class="ph r1610" type="button" data-photo="assets/idol/selfie-smile.webp" data-cap="잇츠 낫 오버 쇼케이스. 활짝 웃어도 립 광택과 눈매가 그대로 살아 있어요. 뉴스1 2026-07-13." aria-label="크게 보기: 쇼케이스 웃는 컷"><img src="assets/idol/selfie-smile.webp" width="900" height="549" alt="이청명 잇츠 낫 오버 쇼케이스 웃는 컷" loading="lazy" decoding="async"></button>
+        <figcaption>잇츠 낫 오버 쇼케이스 — 활짝 웃어도 립 광택과 눈매가 그대로 살아 있어요. (뉴스1, 2026-07-13)</figcaption>
+      </figure>
       <p class="small muted" style="margin-top:10px">아래는 그가 직접 밝힌 셀카 법이 아니라, 사진 기법으로 확인된 일반 원칙이에요. 그에게는 확인된 자료가 없어서 지어내지 않았어요.</p>
       <ul style="font-size:13.4px;color:var(--text-2);margin-top:6px">
         <li><b>팔을 끝까지 뻗어</b> 렌즈를 눈보다 살짝 위에. 전면 카메라는 광각이라 가까우면 코만 커져요.</li>
@@ -824,6 +958,8 @@ const IDOL = [
         <li>글로우 전속 모델: 스포츠경향·비즈엔터 2026-06-01 보도</li>
         <li>제품 가격: 올리브영·아모레몰·29CM 표시가 2026-12-19 확인</li>
         <li>셀카 보정 논란: Koreaboo 2026-04-21 보도(Pann 게시글)</li>
+        <li>사진: idntt 공식 프로필·Street Boy 콘셉트·겨울 컷(kfanbox 게재), 모드하우스 공식 셀카, 인스티즈 공유 셀카, 쇼케이스 보도사진(뉴스1 2026-01-05·2026-07-13, iMBC 2026-01-05·2026-07-13, 뉴스컬처 2026-07-13)</li>
+        <li>사진 권리는 각 원처(모드하우스·보도사진 기자)에 있어요. 이 페이지에서는 개인 참고용으로만 쓰고, 밖으로 퍼뜨리지 않아요.</li>
       </ul>
       <p class="small muted" style="margin-top:8px">확인하지 못한 것은 적지 않았어요. 특히 '그가 직접 알려 준 셀카 법'은 확인된 자료가 없어서 일반 원칙으로 따로 표시했어요.</p>`
   }
@@ -1314,6 +1450,40 @@ function runSearch(q){
   }));
 }
 
+/* ---------------- 사진 크게 보기 ---------------- */
+let pvList = [], pvIdx = 0;
+function pvIsOpen(){ const v = $('#photoView'); return !!(v && v.classList.contains('on')); }
+function pvCollect(){ pvList = $$('#panel-idol .ph'); }
+function pvShow(i){
+  if(!pvList.length) return;
+  pvIdx = (i + pvList.length) % pvList.length;
+  const el = pvList[pvIdx], im = el.querySelector('img');
+  const big = $('#pvImg');
+  big.src = el.dataset.photo || (im ? im.src : '');
+  big.alt = im ? (im.alt || '') : '';
+  $('#pvCap').textContent = el.dataset.cap || '';
+  $('#pvCount').textContent = (pvIdx + 1) + ' / ' + pvList.length;
+  $('#photoView').classList.add('on');
+  document.documentElement.style.overflow = 'hidden';
+}
+function pvClose(){
+  const v = $('#photoView');
+  if(v) v.classList.remove('on');
+  document.documentElement.style.overflow = '';
+  const big = $('#pvImg');
+  if(big) big.removeAttribute('src');
+}
+function bootPhotos(){
+  document.addEventListener('click', e => {
+    const ph = e.target.closest('#panel-idol .ph');
+    if(ph){ pvCollect(); pvShow(pvList.indexOf(ph)); return; }
+    const c = e.target.closest('[data-pv]');
+    if(c && pvIsOpen()) pvClose();
+  });
+  $('#pvPrev').addEventListener('click', () => pvShow(pvIdx - 1));
+  $('#pvNext').addEventListener('click', () => pvShow(pvIdx + 1));
+}
+
 /* ---------------- 테마 ---------------- */
 function applyTheme(t){
   document.documentElement.setAttribute('data-theme', t);
@@ -1346,7 +1516,14 @@ function boot(){
   $('#sheetClose').addEventListener('click', closeSearch);
   $('#sheet').addEventListener('click', e => { if(e.target.hasAttribute('data-close')) closeSearch(); });
   $('#sInput').addEventListener('input', e => runSearch(e.target.value));
+  bootPhotos();
   document.addEventListener('keydown', e => {
+    if(pvIsOpen()){
+      if(e.key === 'Escape') pvClose();
+      else if(e.key === 'ArrowLeft') pvShow(pvIdx - 1);
+      else if(e.key === 'ArrowRight') pvShow(pvIdx + 1);
+      return;
+    }
     if(e.key === 'Escape') closeSearch();
     if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); openSearch(); }
   });
