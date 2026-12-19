@@ -721,7 +721,7 @@ const IDOL = [
       <div class="calnote" style="background:var(--red-soft)"><span class="e">⚠️</span><div>무대 화장은 <b>조명 때문에 진하게</b> 해요. 강한 조명 아래에서는 쉐딩과 하이라이터가 거의 날아가거든요. 무대·화보용 사진을 그대로 일상에 옮기면 얼굴만 하얗게 뜨고 이목구비가 사라져요. 아래 단계는 그중 <b>일상에서 쓸 수 있는 것</b>만 골라 옮긴 거예요.</div></div>`
   },
   {
-    k:'IDOL 03', h:'화장 순서 — 그가 실제로 하는 방식',
+    k:'IDOL 03', h:'화장 순서 — 그가 실제로 하는 방식', wide:true,
     body:`
       <ol class="numlist">
         <li><b>프라이머는 유분 있는 자리에만, 소량</b> — 콧방울 옆, 눈썹 사이, 턱 아래에 얇게. 프라이머를 얼굴 전체에 깔면 파운데이션이 두꺼워져요. 코는 지속력이 급할 때만.</li>
@@ -740,7 +740,7 @@ const IDOL = [
       <div class="calnote"><span class="e">🗣️</span><div>본인이 직접 한 말: "화장은 <b>얇게, 밀착되게</b>가 제일 어렵다. 나는 한 시간은 예쁜데 그 뒤로 무너져서 물어보러 왔다." / "제품은 <b>이름을 꼼꼼히 읽고</b> 만든 대로 쓴다. 연구해서 만든 걸 잘 쓰는 게 중요하다."</div></div>`
   },
   {
-    k:'IDOL 04', h:'그가 쓰는 제품 — 확인된 것만',
+    k:'IDOL 04', h:'그가 쓰는 제품 — 확인된 것만', wide:true,
     body:`
       <p class="lead small">그의 셀프 메이크업 영상에 나온 제품과, 본인·브랜드가 밝힌 제품을 대조해 정리했어요. 색·호수가 확인된 것만 적었고, 가격은 확인한 곳의 값이에요.</p>
       <div class="scrollx"><table class="tbl wide">
@@ -1086,7 +1086,7 @@ function renderDict(){
 /* ---------------- 화장 입문 / 팁 ---------------- */
 function renderBlocks(panel, blocks, footNote){
   panel.innerHTML = '<div class="blocks">' + blocks.map(b => `
-    <section style="margin-top:16px" data-title="${esc(b.h)}" data-sub="${esc(b.k)}" data-s="${esc(b.h + ' ' + b.body.replace(/<[^>]+>/g,' '))}">
+    <section style="margin-top:16px${b.wide ? ';grid-column:1/-1' : ''}" data-title="${esc(b.h)}" data-sub="${esc(b.k)}" data-s="${esc(b.h + ' ' + b.body.replace(/<[^>]+>/g,' '))}">
       <div class="sec-h"><span class="k">${esc(b.k)}</span><h2>${esc(b.h)}</h2><span class="line"></span></div>
       <div class="card">${b.body}</div>
     </section>`).join('') + '</div>' + `
