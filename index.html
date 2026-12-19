@@ -1084,14 +1084,14 @@ function renderDict(){
 }
 
 /* ---------------- 화장 입문 / 팁 ---------------- */
-function renderBlocks(panel, blocks){
+function renderBlocks(panel, blocks, footNote){
   panel.innerHTML = '<div class="blocks">' + blocks.map(b => `
     <section style="margin-top:16px" data-title="${esc(b.h)}" data-sub="${esc(b.k)}" data-s="${esc(b.h + ' ' + b.body.replace(/<[^>]+>/g,' '))}">
       <div class="sec-h"><span class="k">${esc(b.k)}</span><h2>${esc(b.h)}</h2><span class="line"></span></div>
       <div class="card">${b.body}</div>
     </section>`).join('') + '</div>' + `
     <div class="foot" style="border:0;margin-top:22px;padding-top:0">
-      <div>성분·제품 정보는 ${VERIFIED} 확인. 민감하거나 지속되는 트러블은 피부과 상담이 먼저예요.</div>
+      <div>${footNote || ('성분·제품 정보는 ' + VERIFIED + ' 확인. 민감하거나 지속되는 트러블은 피부과 상담이 먼저예요.')}</div>
     </div>`;
 }
 
@@ -1323,7 +1323,7 @@ function boot(){
   renderBlocks($('#panel-makeup'), MAKEUP);
   renderVanity();
   renderBlocks($('#panel-tips'), TIPS);
-  renderBlocks($('#panel-idol'), IDOL);
+  renderBlocks($('#panel-idol'), IDOL, '이 탭의 제품·발언은 2026-12-19 확인. 민감하거나 지속되는 트러블은 피부과 상담이 먼저예요.');
 
   $$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
 
