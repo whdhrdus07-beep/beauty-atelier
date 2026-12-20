@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>뷰티 아틀리에 · 복합성·웜톤·트러블 입문</title>
-<meta name="description" content="T존 지성·볼 건조 복합성, 웜톤, 트러블 피부를 위한 스킨케어 루틴·성분 사전·화장 입문·내 화장대. 김경환 님 전용 뷰티 아틀리에.">
+<meta name="description" content="T존 지성·볼 건조 복합성, 웜톤, 트러블 피부를 위한 스킨케어 루틴·성분 사전·화장 입문·내 화장대·이청명 뽀용 메이크업. 뷰티 아틀리에.">
 <meta name="theme-color" content="#FBF3E8">
 <script>
   (function(){
@@ -417,6 +417,18 @@ html[data-theme="dark"] .ph .ph-badge{background:rgba(36,28,23,.92);color:#F0B49
 }
 @media (max-width:380px){ body{font-size:14.5px} .tab{padding:0 11px} }
 @media (prefers-reduced-motion: reduce){ *{animation-duration:.001ms!important;transition-duration:.001ms!important} }
+
+/* ---------- 방문자 이름 (운영자 모드에서는 숨김) ---------- */
+.namebtn{display:inline-flex;align-items:center;gap:4px;height:34px;max-width:104px;padding:0 10px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);
+  font-size:12px;font-weight:700;color:var(--text-2);white-space:nowrap;
+  transition:transform .15s,border-color .15s}
+.namebtn:hover{transform:translateY(-1px);border-color:var(--accent)}
+.namebtn .e{font-size:13px;line-height:1;flex:none}
+.namebtn .nm{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.namebtn[hidden],html.hwani-owner .namebtn[data-visitor-only]{display:none !important}
+.name-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+@media (max-width:400px){ .namebtn{max-width:74px;padding:0 8px;font-size:11.5px} }
 </style>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27><rect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27#ff8fab%27/><text x=%2750%25%27 y=%2754%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%2738%27>🧴</text></svg>">
 <!-- HWANI_OWNER_GUARD_CSS -->
@@ -495,6 +507,7 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
         </div>
       </div>
       <div class="acts">
+        <button class="namebtn" id="baNameBtn" type="button" data-visitor-only hidden aria-label="방문자 이름 설정" title="이름 설정"><span class="e" aria-hidden="true">✏️</span><span class="nm" id="baNameLabel">방문자</span></button>
         <button class="iconbtn" id="searchBtn" aria-label="검색" title="검색">🔍</button>
         <button class="iconbtn" id="themeBtn" aria-label="다크 모드 전환" title="다크 모드">🌙</button>
       </div>
@@ -551,6 +564,23 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
   </div>
 </div>
 
+<div class="sheet" id="nameSheet" role="dialog" aria-modal="true" aria-label="방문자 이름 설정">
+  <div class="scrim" data-nclose></div>
+  <div class="box">
+    <button class="iconbtn close" id="nameSheetClose" aria-label="닫기">✕</button>
+    <div style="font-family:var(--display);font-size:16px;padding-right:40px">✏️ 이름 설정</div>
+    <div class="small muted" style="margin-top:2px">화면에 표시할 이름을 정해요. 이 브라우저에만 저장되고, 다른 기기와는 🔄 동기화로 이어 쓸 수 있어요.</div>
+    <label class="field" style="margin-top:10px">
+      <span class="lb">표시할 이름</span>
+      <input class="sfield" id="nameInput" type="text" maxlength="20" placeholder="예: 지민" autocomplete="nickname" enterkeyhint="done">
+    </label>
+    <div class="name-actions">
+      <button class="btn primary" id="nameSaveBtn" type="button">저장</button>
+      <button class="btn ghost" id="nameResetBtn" type="button">기본(방문자)으로</button>
+    </div>
+  </div>
+</div>
+
 <div class="photoview" id="photoView" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <div class="pv-scrim" data-pv="close"></div>
   <div class="pv-box">
@@ -572,6 +602,10 @@ html.hwani-owner [data-owner-only]{display:inline-flex !important}
    데이터
    ========================================================= */
 const VERIFIED = '2026-12-12';
+const IDOL_FOOTNOTE = '이 탭의 제품·발언은 2026-12-19 확인. 민감하거나 지속되는 트러블은 피부과 상담이 먼저예요.';
+const USER_NAME_KEY = 'ba.userName.v1';
+const OWNER_NAME = '경환';
+const VISITOR_DEFAULT_NAME = '방문자';
 
 const ROUTINE = {
   am: {
@@ -800,12 +834,12 @@ const IDOL = [
       <p class="ph-hint">사진을 누르면 크게 볼 수 있어요.</p>
       <div class="scrollx"><table class="tbl">
         <tr><th>항목</th><th>내용</th></tr>
-        <tr><td>피부 타입</td><td>수부지(수분 부족 지성). 스스로 '기름 부자'라고 말할 만큼 유분이 많은 편이에요. 경환 님의 T존 지성·볼 건조와 결이 가까워요.</td></tr>
+        <tr><td>피부 타입</td><td>수부지(수분 부족 지성). 스스로 '기름 부자'라고 말할 만큼 유분이 많은 편이에요. {{USER}}의 T존 지성·볼 건조와 결이 가까워요.</td></tr>
         <tr><td>퍼스널 컬러</td><td>겨울딥이지만 <b>가을웜 화장을 좋아하고</b>, 퍼스널 컬러와 상관없이 여러 화장을 시도하는 걸 즐긴다고 해요.</td></tr>
         <tr><td>셀프 화장 표식</td><td>직접 한 날은 <b>왼쪽 볼의 점</b>과 가끔 <b>코의 점</b>을 찍어 분위기를 낸다고 밝혔어요. 원래 있는 점이 아니라 일부러 찍는 점이에요.</td></tr>
         <tr><td>특기</td><td>일러스트와 포토샵, 사진 찍기. 영상에서 마음에 든 장면을 'aesthetic'으로 저장해 두었다가 자기가 만드는 것에 참고한다고 해요.</td></tr>
       </table></div>
-      <div class="calnote"><span class="e">💡</span><div>이 탭은 그가 <b>실제로 쓴 제품과 실제로 한 말</b>만 모은 거예요. 따라 하기 전에 맨 아래 '경환 님에게 옮겨 쓰기'를 먼저 보세요.</div></div>`
+      <div class="calnote"><span class="e">💡</span><div>이 탭은 그가 <b>실제로 쓴 제품과 실제로 한 말</b>만 모은 거예요. 따라 하기 전에 맨 아래 '{{USER}}에게 옮겨 쓰기'를 먼저 보세요.</div></div>`
   },
   {
     k:'IDOL 02', h:'뽀용한 메이크업이 정확히 뭔가',
@@ -860,7 +894,7 @@ const IDOL = [
             <figcaption><b>12 립</b> — 입술 안쪽에 진하게 넣은 립과 촉촉한 광, 살짝 넘긴 입술선. (데뷔 전 인스타 셀카)</figcaption>
           </figure>
         </div>
-        <p class="small muted" style="margin-top:8px">6~7 쉐이딩은 조명에 따라 진하기가 크게 달라져서, 사진보다는 위 단계 설명과 '경환 님에게 옮겨 쓰기'를 기준으로 하세요.</p>
+        <p class="small muted" style="margin-top:8px">6~7 쉐이딩은 조명에 따라 진하기가 크게 달라져서, 사진보다는 위 단계 설명과 '{{USER}}에게 옮겨 쓰기'를 기준으로 하세요.</p>
       </div>`
   },
   {
@@ -928,10 +962,10 @@ const IDOL = [
       </ul>`
   },
   {
-    k:'IDOL 06', h:'경환 님에게 옮겨 쓰기 — 복합성·웜톤·트러블',
+    k:'IDOL 06', h:'{{USER}}에게 옮겨 쓰기 — 복합성·웜톤·트러블',
     body:`
       <div class="scrollx"><table class="tbl">
-        <tr><th>그의 방식</th><th>경환 님에게</th></tr>
+        <tr><th>그의 방식</th><th>{{USER}}에게</th></tr>
         <tr><td>수부지라 프라이머를 유분 자리에만</td><td>T존(콧방울 옆·눈썹 사이)만 소량. 볼에는 바르지 않기. 지금 쓰는 것과 같은 전략이에요.</td></tr>
         <tr><td>파운데이션 두 호수로 음영</td><td>웜톤이면 21호(밝은 쪽)와 23호(어두운 쪽)로 나눠 쓰면 쉐이딩 제품을 따로 안 사도 돼요.</td></tr>
         <tr><td>파우더를 먼저, 얇게</td><td>트러블 피부는 두껍게 덮는 것보다 <b>얇게 + 파우더</b>가 안전해요. T존만.</td></tr>
@@ -1203,6 +1237,32 @@ function store(k, v){ try{ localStorage.setItem(k, v); }catch(e){ toast('저장 
 function read(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function drop(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
+/* ---------------- 방문자 이름 ↔ 운영자 모드 이름 ----------------
+   운영자 모드(hwani-owner · hwani_owner_mode=1 · ?owner=1)일 때만 '경환 님',
+   방문자 화면에서는 localStorage ba.userName.v1 에 저장한 이름(기본 '방문자')을 써요. */
+let lastNameState = null;
+function ownerIsOn(){
+  let s = null;
+  try{ s = localStorage.getItem('hwani_owner_mode'); }catch(e){}
+  if(s === '1') return true;
+  if(s === '0') return false;
+  return document.documentElement.classList.contains('hwani-owner');
+}
+function cleanVisitorName(v){
+  return String(v == null ? '' : v).replace(/[\u0000-\u001F\u007F]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+}
+function getVisitorName(){
+  return cleanVisitorName(read(USER_NAME_KEY) || '').replace(/\s*님$/, '');
+}
+function userDisplayName(){
+  if(ownerIsOn()) return OWNER_NAME + ' 님';
+  const n = getVisitorName();
+  return n ? n + ' 님' : VISITOR_DEFAULT_NAME;
+}
+function applyUserName(html){
+  return String(html).replace(/\{\{USER\}\}/g, esc(userDisplayName()));
+}
+
 /* ---------------- 탭 ---------------- */
 const TAB_ORDER = ['routine','dict','makeup','vanity','tips','idol'];
 function showTab(name, opts){
@@ -1360,7 +1420,7 @@ function renderDict(){
 
 /* ---------------- 화장 입문 / 팁 ---------------- */
 function renderBlocks(panel, blocks, footNote){
-  panel.innerHTML = '<div class="blocks">' + blocks.map(b => `
+  const html = '<div class="blocks">' + blocks.map(b => `
     <section style="margin-top:16px${b.wide ? ';grid-column:1/-1' : ''}" data-title="${esc(b.h)}" data-sub="${esc(b.k)}" data-s="${esc(b.h + ' ' + b.body.replace(/<[^>]+>/g,' '))}">
       <div class="sec-h"><span class="k">${esc(b.k)}</span><h2>${esc(b.h)}</h2><span class="line"></span></div>
       <div class="card">${b.body}</div>
@@ -1368,6 +1428,40 @@ function renderBlocks(panel, blocks, footNote){
     <div class="foot" style="border:0;margin-top:22px;padding-top:0">
       <div>${footNote || ('성분·제품 정보는 ' + VERIFIED + ' 확인. 민감하거나 지속되는 트러블은 피부과 상담이 먼저예요.')}</div>
     </div>`;
+  panel.innerHTML = applyUserName(html);
+}
+
+/* ---------------- 방문자 이름 UI ---------------- */
+function openNameSheet(){
+  if(ownerIsOn()) return;
+  const sh = $('#nameSheet'); if(!sh) return;
+  const inp = $('#nameInput');
+  if(inp) inp.value = getVisitorName();
+  sh.classList.add('on');
+  setTimeout(() => { try{ inp.focus(); inp.select(); }catch(e){} }, 60);
+}
+function closeNameSheet(){
+  const sh = $('#nameSheet'); if(sh) sh.classList.remove('on');
+}
+function saveVisitorName(v, msg){
+  if(ownerIsOn()) return;
+  const nm = cleanVisitorName(v).replace(/\s*님$/, '');
+  if(nm) store(USER_NAME_KEY, nm); else drop(USER_NAME_KEY);
+  closeNameSheet();
+  syncUserNameUI();
+  toast(msg || (nm ? ('"' + nm + '" 님으로 표시할게요') : '기본 이름(방문자)으로 표시할게요'));
+}
+function syncUserNameUI(){
+  const owner = ownerIsOn();
+  const btn = $('#baNameBtn'), lb = $('#baNameLabel');
+  if(btn) btn.hidden = owner;
+  if(lb) lb.textContent = getVisitorName() || VISITOR_DEFAULT_NAME;
+  if(owner) closeNameSheet();
+  const state = (owner ? 'o:' : 'v:') + userDisplayName();
+  if(state === lastNameState) return;
+  lastNameState = state;
+  const idol = $('#panel-idol');
+  if(idol) renderBlocks(idol, IDOL, IDOL_FOOTNOTE);
 }
 
 /* ---------------- 내 화장대 ---------------- */
@@ -1632,7 +1726,30 @@ function boot(){
   renderBlocks($('#panel-makeup'), MAKEUP);
   renderVanity();
   renderBlocks($('#panel-tips'), TIPS);
-  renderBlocks($('#panel-idol'), IDOL, '이 탭의 제품·발언은 2026-12-19 확인. 민감하거나 지속되는 트러블은 피부과 상담이 먼저예요.');
+  renderBlocks($('#panel-idol'), IDOL, IDOL_FOOTNOTE);
+  lastNameState = (ownerIsOn() ? 'o:' : 'v:') + userDisplayName();
+  syncUserNameUI();
+
+  // 방문자 이름 설정 (운영자 모드에서는 버튼 숨김)
+  const nameBtn = $('#baNameBtn');
+  if(nameBtn) nameBtn.addEventListener('click', openNameSheet);
+  const nameClose = $('#nameSheetClose');
+  if(nameClose) nameClose.addEventListener('click', closeNameSheet);
+  const nameSheet = $('#nameSheet');
+  if(nameSheet) nameSheet.addEventListener('click', e => { if(e.target.hasAttribute('data-nclose')) closeNameSheet(); });
+  const nameSave = $('#nameSaveBtn');
+  if(nameSave) nameSave.addEventListener('click', () => saveVisitorName($('#nameInput').value));
+  const nameReset = $('#nameResetBtn');
+  if(nameReset) nameReset.addEventListener('click', () => saveVisitorName('', '기본 이름(방문자)으로 표시할게요'));
+  const nameInput = $('#nameInput');
+  if(nameInput) nameInput.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); saveVisitorName(nameInput.value); } });
+
+  // 운영자 모드가 바뀌면(배지·?owner=·동기화 PIN·토글) 새로고침 없이 이름을 바로 전환
+  window.addEventListener('hwaniowner', syncUserNameUI);
+  window.addEventListener('storage', e => { if(!e.key || e.key === 'hwani_owner_mode' || e.key === USER_NAME_KEY) syncUserNameUI(); });
+  if(window.MutationObserver){
+    try{ new MutationObserver(syncUserNameUI).observe(document.documentElement, { attributes:true, attributeFilter:['class'] }); }catch(e){}
+  }
 
   $$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
 
@@ -1656,7 +1773,7 @@ function boot(){
       else if(e.key === 'ArrowRight') pvShow(pvIdx + 1);
       return;
     }
-    if(e.key === 'Escape') closeSearch();
+    if(e.key === 'Escape'){ closeSearch(); closeNameSheet(); }
     if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); openSearch(); }
   });
 

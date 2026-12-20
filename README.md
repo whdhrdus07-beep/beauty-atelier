@@ -1,6 +1,6 @@
 # 뷰티 아틀리에 (beauty-atelier)
 
-복합성(T존 지성·볼 건조), 웜톤, 트러블 피부로 스킨케어를 처음 시작하는 김경환 님을 위한 6탭 뷰티 사이트.
+복합성(T존 지성·볼 건조), 웜톤, 트러블 피부로 스킨케어를 처음 시작하는 사람을 위한 6탭 뷰티 사이트.
 
 `https://whdhrdus07-beep.github.io/beauty-atelier/`
 
@@ -19,3 +19,4 @@
 - `index.html` 한 파일. 외부 리소스(폰트·이미지 CDN) 없음. 그림은 인라인 SVG/CSS, 이청명 탭 사진만 `assets/idol/` 로컬 파일 33장(WebP 10장 + SVG 23장).
 - 다크 모드: `html[data-theme]` + `localStorage` `ba.theme`. 넓은 화면: `html[data-wide]` 2단 레이아웃.
 - 패밀리 바: 무료 허브 · 빌드잇 허브 · 컷 아틀리에 · AI 아틀리에 · 뷰티 아틀리에(현재).
+- 이름 표시: 운영자 모드(`html.hwani-owner` · `hwani_owner_mode=1` · `?owner=1`)에서는 `경환 님`으로, 방문자 화면에서는 `localStorage` `ba.userName.v1`에 저장한 이름(`지민 님`, 미설정 시 `방문자`)으로 표시한다. 헤더의 `✏️ 이름` 버튼(운영자 모드에서는 숨김)으로 바꾸며, `hwaniowner` 이벤트·운영자 모드 전환 시 새로고침 없이 바로 반영한다. `ba.userName.v1`은 `ba.*` 프리픽스라 🔄 동기화·방문자 랜덤 코드 동기화·마스터 동기화에 자동 포함된다.
